@@ -1,0 +1,43 @@
+<div class="hijo">
+  @if (nivel === todosLosNiveles.alta) {
+  <p class="verde">“Prioridad: ALTA”</p>
+  } @else { @if (nivel === todosLosNiveles.media) {
+  <p class="naranja">“Prioridad: MEDIA”</p>
+  } @else {
+  <p class="rojo">“Prioridad: BAJA</p>
+  }}
+
+  <h4>Solución con <code>@ switch ()</code></h4>
+  @switch (nivel) { @case (todosLosNiveles.alta) {
+  <p class="verde">“Prioridad: ALTA”</p>
+  } @case (todosLosNiveles.media) {
+  <p class="naranja">“Prioridad: MEDIA”</p>
+  } @case (todosLosNiveles.baja) {
+  <p class="rojo">“Prioridad: BAJA</p>
+  } @default {
+  <!-- No puedo tener otro valor...  al ser un enumerado ... -->
+  } }
+  <!-- Con funciones -->
+  <button
+    type="button"
+    [disabled]="coincideConNivel(todosLosNiveles.alta)"
+    (click)="ponNivel(todosLosNiveles.alta)"
+  >
+    ALTA
+  </button>
+  <button
+    type="button"
+    [disabled]="coincideConNivel(todosLosNiveles.media)"
+    (click)="ponNivel(todosLosNiveles.media)"
+  >
+    MEDIA
+  </button>
+  <!-- DIRECTAMENTE SIN USAR METODOS -->
+  <button
+    type="button"
+    [disabled]="nivel === todosLosNiveles.baja"
+    (click)="nivel = todosLosNiveles.baja"
+  >
+    BAJA
+  </button>
+</div>

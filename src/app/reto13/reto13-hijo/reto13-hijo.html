@@ -1,0 +1,24 @@
+<div class="hijo">
+  <p>Nombre: {{ nombre }}</p>
+  <p>Listado de calificaciones aprobadas:</p>
+  @for (nota of getCalificacionesAprobadas(); track nota) {
+  <p>{{ nota }}</p>
+  }
+  @if (getCalificacionesAprobadas().length) {
+  <button type="button" [disabled]="!getCalificacionesAprobadas().length" (click)="usoIA()">USO IA</button>
+ } @else {
+    <p class="rojo">No ha aprobado ninguna</p>
+  }
+  <br /><br />
+  <p>Listado de calificaciones suspensas:</p>
+  @for (nota of getCalificacionesSuspensas(); track nota) {
+  <p>{{ nota }}</p>
+  }
+  @if (getCalificacionesSuspensas().length) {
+    <button type="button"  (click)="aprobar()">APROBAR TODAS</button>
+  } @else {
+    <p class="rojo">No ha suspendido ninguna</p>
+  }
+  
+  <p></p>
+</div>

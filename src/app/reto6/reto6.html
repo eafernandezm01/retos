@@ -1,0 +1,72 @@
+<h2>RETO 6</h2>
+<p>
+  Crea un componente página llamado reto6.
+  <br />
+  Crea un enumerado en un fichero ts que contenga ALTA, MEDIA, BAJA.
+  <br />
+  Añade una variable llamada nivel con valor inicial MEDIA.
+  <br />
+  Muestra en pantalla el texto:
+</p>
+
+<ul>
+  <li>“Prioridad: ALTA”</li>
+  <li>“Prioridad: MEDIA”</li>
+  <li>“Prioridad: BAJA”</li>
+</ul>
+<p>Dependiendo del valor establecido en dicha variable.</p>
+
+<p>Aplica una clase CSS distinta según el nivel:</p>
+
+<ul>
+  <li>alta = rojo</li>
+  <li>media = naranja</li>
+  <li>baja = verde</li>
+</ul>
+<p>
+  Añade tres botones para cambiar el nivel de prioridad. Desactiva cuando esté marcada esa prioridad
+</p>
+
+<h3>SOLUCIÓN</h3>
+<h4>Solución con <code>@ if y @ else</code> encadenados</h4>
+@if (nivel === todosLosNiveles.alta) {
+<p class="verde">“Prioridad: ALTA”</p>
+} @else { @if (nivel === todosLosNiveles.media) {
+<p class="naranja">“Prioridad: MEDIA”</p>
+} @else {
+<p class="rojo">“Prioridad: BAJA</p>
+}}
+
+<h4>Solución con <code>@ switch ()</code></h4>
+@switch (nivel) { @case (todosLosNiveles.alta) {
+<p class="verde">“Prioridad: ALTA”</p>
+} @case (todosLosNiveles.media) {
+<p class="naranja">“Prioridad: MEDIA”</p>
+} @case (todosLosNiveles.baja) {
+<p class="rojo">“Prioridad: BAJA</p>
+} @default {
+<!-- No puedo tener otro valor...  al ser un enumerado ... -->
+} }
+<!-- Con funciones -->
+<button
+  type="button"
+  [disabled]="coincideConNivel(todosLosNiveles.alta)"
+  (click)="ponNivel(todosLosNiveles.alta)"
+>
+  ALTA
+</button>
+<button
+  type="button"
+  [disabled]="coincideConNivel(todosLosNiveles.media)"
+  (click)="ponNivel(todosLosNiveles.media)"
+>
+  MEDIA
+</button>
+<!-- DIRECTAMENTE SIN USAR METODOS -->
+<button
+  type="button"
+  [disabled]="nivel === todosLosNiveles.baja"
+  (click)="nivel = todosLosNiveles.baja"
+>
+  BAJA
+</button>

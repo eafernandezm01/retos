@@ -1,0 +1,16 @@
+<h2>RETO 5</h2>
+<p>
+  Crea un componente página llamado reto5.
+  <br />
+  Crea tres botones: Sota, caballo y rey. Cuando se pulse uno debe cambiar el valor de un atributo
+  carta al que se ha pulsado y se debe deshabilitar dicho botón.
+</p>
+
+<h3>SOLUCIÓN</h3>
+
+<p>La carta es: {{ carta }}</p>
+<!-- directamente con métodos -->
+<button type="button" [disabled]="coincideCon ('SOTA')" (click)="setCarta('SOTA')">SOTA</button>
+<button type="button" [disabled]="coincideCon ('CABALLO')" (click)="setCarta('CABALLO')">CABALLO</button>
+<!-- directamente con atributos -->
+<button type="button" [disabled]="carta === 'REY'" (click)="carta = 'REY'">REY</button>

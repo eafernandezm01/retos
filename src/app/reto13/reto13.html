@@ -1,0 +1,16 @@
+<h2>RETO 13</h2>
+<p>Crea un componente padre llamado reto13.</p>
+<p>En el componente padre, crea dos variables:</p>
+<ul>
+  <li>nombre (cadena de texto)</li>
+  <li>calificaciones (array de números)
+</li>
+</ul>
+
+<p>
+Crea un componente hijo, pásale el nombre y calificaciones, muestra en una parte las calificaciones aprobadas y en otra parte las calificaciones suspensas.
+En la sección de calificaciones suspensas pon un botón aprobar todas, cuando se pinche debe avisar al padre para que las calificaciones suspensas pasen a tener un 5.
+</p>
+
+<h3>SOLUCIÓN</h3>
+<app-reto13-hijo [nombre]="nombre" [calificaciones]="calificaciones" (onAprobarTodas)="tratarAprobarTodas($event)"></app-reto13-hijo>

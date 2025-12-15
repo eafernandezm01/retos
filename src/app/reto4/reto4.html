@@ -1,0 +1,15 @@
+<h2>RETO 4</h2>
+<p>
+  Crea un componente página llamado reto4.
+  <br />
+  Crea un método que reciba dos números por parámetros y que devuelva el nombre de un selector
+  (clase css): rojo o verde, de manera que si son iguales devuelva verde y si son distintos rojo.
+  <br />
+  Escribe varios párrafos y asígnale el método al atributo class. Pinta varios con distintas
+  casuísticas.
+</p>
+
+<h3>SOLUCIÓN</h3>
+<p [class]="getClaseComparaNumeros(2,1)">¿2 === 1?</p>
+<p [class]="getClaseComparaNumeros(1,1)">¿1 === 1?</p>
+<p [class]="getClaseComparaNumeros(1,2)">¿1 === 2?</p>
